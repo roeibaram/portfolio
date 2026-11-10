@@ -124,8 +124,11 @@ function Main() {
       const searchValue = [
         project.name,
         project.subtitle,
+        project.category,
+        project.status,
         project.description,
         project.stack.join(" "),
+        project.points.join(" "),
       ]
         .join(" ")
         .toLowerCase();
@@ -255,8 +258,8 @@ function Main() {
               <input
                 type="search"
                 className="main__search-input"
-                aria-label="Search projects by name, description, or technology stack"
-                placeholder="Search projects or stack"
+                aria-label="Search projects by name, category, status, description, features, or technology stack"
+                placeholder="Search projects, features, or stack"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
               />
