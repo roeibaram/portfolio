@@ -1,10 +1,23 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./ResumeDock.css";
 
 function ResumeDock() {
   const [isOpen, setIsOpen] = useState(false);
   const viewerRef = useRef(null);
   const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   function handleFullscreen() {
     if (!viewerRef.current) return;
