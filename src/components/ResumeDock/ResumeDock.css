@@ -124,6 +124,15 @@
   background: #ffffff;
 }
 
+.resume-dock button:focus-visible,
+.resume-dock a:focus-visible,
+.resume-modal__bar button:focus-visible,
+.resume-modal__bar a:focus-visible,
+.resume-modal__backdrop:focus-visible {
+  outline: 3px solid #c8ff49;
+  outline-offset: 3px;
+}
+
 @media (max-width: 960px) {
   .resume-dock {
     top: auto;
