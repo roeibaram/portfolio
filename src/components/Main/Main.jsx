@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./Main.css";
 import ProjectItem from "../ProjectItem/ProjectItem";
 
@@ -90,6 +90,23 @@ function Main() {
   const [sortMode, setSortMode] = useState("manual");
   const [compactMode, setCompactMode] = useState(false);
   const [copyStatus, setCopyStatus] = useState("idle");
+  const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    function handleSearchShortcut(event) {
+      const target = event.target;
+      const isTyping = target instanceof HTMLElement
+        && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+
+      if (event.key === "/" && !isTyping && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleSearchShortcut);
+    return () => window.removeEventListener("keydown", handleSearchShortcut);
+  }, []);
 
   const filters = useMemo(
     () => ["All", ...new Set(projects.map((project) => project.category))],
@@ -256,10 +273,11 @@ function Main() {
 
             <div className="main__search-wrap">
               <input
+                ref={searchInputRef}
                 type="search"
                 className="main__search-input"
                 aria-label="Search projects by name, category, status, description, features, or technology stack"
-                placeholder="Search projects, features, or stack"
+                placeholder="Search projects... (press /)"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
               />
